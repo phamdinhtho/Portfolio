@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light dark;
+  --sky: light-dark(#ffc93f, #0b2b33);
+  --sky-low: light-dark(#ffdf85, #1d5358);
+  --far: light-dark(#f3b02a, #123c44);
+  --sun: light-dark(#fff0b8, #ffe9a8);
+  --ink: light-dark(#12332f, #f4efe0);
+  --paper: light-dark(#ffffff, #0d1f24);
+  --soft: light-dark(#4a625e, #b3c4c0);
+  --rule: light-dark(#cfdad7, #2b4449);
+  --green: light-dark(#0f4a44, #0a3836);
+  --red: #e4402b;
+  --link: light-dark(#b32a18, #ff9a7d);
+  /* tranh phố */
+  --pane: light-dark(#2b6663, #14343b);
+  --lamp: #ffd766;
+  --lit: light-dark(#2b6663, #ffd766);
+  --dusk: light-dark(transparent, rgb(9 38 50 / .56));
+  --leaf: light-dark(#1f7a4d, #14553d);
+  --leaf-lit: light-dark(#3c9c62, #1f6d4c);
+  --walk: light-dark(#e9d9b4, #31545a);
+  --road: light-dark(#12332f, #071a1f);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 { font-family: Lalezar, "Be Vietnam Pro", system-ui, sans-serif; font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4.4vw, 56px); }
+h3 { font-size: clamp(28px, 2.6vw, 36px); }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+img, svg { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+.band { padding: clamp(48px, 6vw, 88px) max(5vw, 18px); }
+.skip { position: absolute; left: 18px; top: -80px; z-index: 5; background: var(--paper); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+
+/* Đầu trang */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(calc(44.4vw + 120px), 700px);
+  background: linear-gradient(var(--sky) 35%, var(--sky-low));
+  overflow: hidden;
+}
+.bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(16px, 2.4vw, 34px); padding: 14px max(5vw, 18px); font-weight: 500; }
+.bar a { text-decoration: none; line-height: 44px; }
+.bar a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lang { margin-left: auto; display: flex; }
+.lang button { min-width: 44px; height: 44px; border: 2px solid var(--ink); background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.lang button + button { border-left: 0; }
+.lang button[aria-pressed=true] { background: var(--ink); color: var(--sky); }
+.intro { position: relative; z-index: 2; width: min(48%, 680px); margin: clamp(14px, 2.4vw, 44px) 0 0 max(5vw, 18px); pointer-events: none; }
+.intro a { pointer-events: auto; }
+h1 { font-size: clamp(54px, 7.2vw, 118px); line-height: .98; }
+.role { font-size: clamp(21px, 1.9vw, 28px); font-weight: 600; margin-bottom: 10px; }
+#tagline { max-width: 38ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.button { display: inline-block; padding: 11px 22px; border: 2px solid var(--ink); background: var(--ink); color: var(--sky); font-weight: 600; text-decoration: none; }
+.button.quiet { background: none; color: var(--ink); }
+.button:hover { background: #c0301d; border-color: #c0301d; color: #fff; }
+.street { position: absolute; inset: auto 0 0; }
+.street svg { width: 100%; height: auto; }
+.street text { font-family: Lalezar, "Be Vietnam Pro", sans-serif; }
+.pane { fill: var(--pane); transition: fill .2s; }
+.pane.lit { fill: var(--lit); }
+.street a:hover .pane { fill: var(--lamp); }
+.street a:hover .sign { fill: var(--road); }
+
+.sample { max-width: none; padding: 12px max(5vw, 18px); background: var(--road); color: #f4efe0; font-size: 15px; }
+
+/* Dự án */
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding-bottom: clamp(24px, 3vw, 40px); }
+.head p { color: var(--soft); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile { display: flex; flex-direction: column; background: light-dark(var(--c), color-mix(in srgb, var(--c) 26%, #0a2228)); }
+.tile > svg, .tile > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.tile > div { padding: clamp(22px, 2.6vw, 40px) max(18px, 5vw) clamp(36px, 4vw, 60px); }
+.tile:nth-child(even) > div { padding-left: clamp(18px, 3vw, 48px); }
+.tile p { margin-top: 8px; }
+.tile .tech { font-weight: 600; font-size: 15px; margin-top: 14px; }
+.tile .go { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tile .go a { font-weight: 600; line-height: 44px; }
+.tile:target h3 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+/* Giới thiệu */
+.about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px 7vw; background: var(--green); color: #f4efe0; }
+#about-text p { margin-top: 16px; }
+#about-text p:first-child { font-size: clamp(21px, 2vw, 27px); line-height: 1.45; }
+dl { margin: 0; align-self: end; }
+dl div { padding: 16px 0; border-top: 1px solid rgb(244 239 224 / .35); }
+dt { font-weight: 600; color: #ffd766; }
+dd { margin: 2px 0 0; }
+
+/* Kinh nghiệm */
+.jobs { list-style: none; margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; }
+.jobs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2.4fr); gap: 4px 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.jobs .place { color: var(--soft); }
+.jobs h3 { font-size: 26px; }
+
+/* Liên hệ */
+.contact { background: var(--sky); padding-bottom: clamp(36px, 4vw, 56px); }
+.contact p { margin-top: 10px; }
+.mail { display: inline-block; margin: 18px 0 14px; font: 400 clamp(30px, 6.4vw, 92px)/1.1 Lalezar, "Be Vietnam Pro", sans-serif; text-decoration-thickness: 4px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+.mail:hover, .contact li a:hover { color: var(--link); }
+.contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; }
+.contact li a { font-weight: 600; line-height: 44px; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .intro { width: auto; margin-right: max(5vw, 18px); }
+  .street { position: static; margin-top: 8px; }
+  .street svg { height: clamp(330px, 92vw, 460px); }
+  .tiles, .about, .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .tile > div, .tile:nth-child(even) > div { padding-inline: max(5vw, 18px); }
+}
+@media (max-width: 520px) {
+  .bar { gap: 0 16px; font-size: 15px; }
+  .lang { order: -1; width: 100%; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pane { transition: none; }
+}

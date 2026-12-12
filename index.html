@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phạm Đình Thọ</title>
+<meta name="description" content="Portfolio của Phạm Đình Thọ, lập trình viên web.">
+<meta property="og:title" content="Phạm Đình Thọ">
+<meta property="og:description" content="Portfolio của Phạm Đình Thọ, lập trình viên web.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc93f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b2b33" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lalezar&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#projects" data-t="skip">Tới phần dự án</a>
+
+<header class="hero" id="top">
+  <nav class="bar" aria-label="Menu">
+    <a href="#projects" data-t="navProjects">Dự án</a>
+    <a href="#about" data-t="navAbout">Giới thiệu</a>
+    <a href="#work" data-t="navWork">Kinh nghiệm</a>
+    <a href="#contact" data-t="navContact">Liên hệ</a>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" id="lang-vi" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+      <button type="button" id="lang-en" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </nav>
+  <div class="intro">
+    <h1 id="name">Phạm Đình Thọ</h1>
+    <p class="role" id="role">Lập trình viên web</p>
+    <p id="tagline"></p>
+    <p class="actions">
+      <a class="button" href="#contact" data-t="ctaContact">Liên hệ</a>
+      <a class="button quiet" href="#projects" data-t="ctaProjects">Xem dự án</a>
+    </p>
+  </div>
+  <div class="street" id="street"></div>
+</header>
+
+<main>
+  <p class="sample" id="sample" hidden></p>
+
+  <section id="projects">
+    <div class="band head">
+      <h2 data-t="projectsTitle">Dự án</h2>
+      <p data-t="projectsHint"></p>
+    </div>
+    <div class="tiles" id="project-list"></div>
+  </section>
+
+  <section id="about" class="band about">
+    <div>
+      <h2 data-t="aboutTitle">Giới thiệu</h2>
+      <div id="about-text"></div>
+    </div>
+    <dl id="skills"></dl>
+  </section>
+
+  <section id="work" class="band">
+    <h2 data-t="workTitle">Kinh nghiệm</h2>
+    <ol class="jobs" id="job-list"></ol>
+  </section>
+</main>
+
+<footer id="contact" class="band contact">
+  <h2 data-t="contactTitle">Liên hệ</h2>
+  <p id="contact-text"></p>
+  <a class="mail" id="mail"></a>
+  <ul id="links"></ul>
+</footer>
+
+<noscript><p class="band">Trang này cần JavaScript để hiển thị nội dung. This page needs JavaScript.</p></noscript>
+<script src="content.js"></script>
+<script src="assets/illustrations.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
