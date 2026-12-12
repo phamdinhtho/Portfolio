@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phạm Đình Thọ</title>
-<meta name="description" content="Portfolio của Phạm Đình Thọ, lập trình viên web.">
-<meta property="og:title" content="Phạm Đình Thọ">
-<meta property="og:description" content="Portfolio của Phạm Đình Thọ, lập trình viên web.">
+<title>Phạm Đình Thơ</title>
+<meta name="description" content="Portfolio của Phạm Đình Thơ, lập trình viên phần mềm.">
+<meta property="og:title" content="Phạm Đình Thơ">
+<meta property="og:description" content="Portfolio của Phạm Đình Thơ, lập trình viên phần mềm.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffc93f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b2b33" media="(prefers-color-scheme: dark)">
@@ -17,13 +17,14 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#projects" data-t="skip">Tới phần dự án</a>
+<a class="skip" href="#products" data-t="skip">Tới phần sản phẩm</a>
 
 <header class="hero" id="top">
   <nav class="bar" aria-label="Menu">
-    <a href="#projects" data-t="navProjects">Dự án</a>
-    <a href="#about" data-t="navAbout">Giới thiệu</a>
+    <a href="#products" data-t="navProducts">Sản phẩm</a>
     <a href="#work" data-t="navWork">Kinh nghiệm</a>
+    <a href="#about" data-t="navAbout">Giới thiệu</a>
+    <a class="minor" href="#education" data-t="navEducation">Học vấn</a>
     <a href="#contact" data-t="navContact">Liên hệ</a>
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
       <button type="button" id="lang-vi" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
@@ -31,26 +32,29 @@
     </div>
   </nav>
   <div class="intro">
-    <h1 id="name">Phạm Đình Thọ</h1>
-    <p class="role" id="role">Lập trình viên web</p>
+    <h1 id="name">Phạm Đình Thơ</h1>
+    <p class="role" id="role">Lập trình viên phần mềm</p>
     <p id="tagline"></p>
     <p class="actions">
       <a class="button" href="#contact" data-t="ctaContact">Liên hệ</a>
-      <a class="button quiet" href="#projects" data-t="ctaProjects">Xem dự án</a>
+      <a class="button quiet" href="#products" data-t="ctaProducts">Xem sản phẩm</a>
     </p>
   </div>
   <div class="street" id="street"></div>
 </header>
 
 <main>
-  <p class="sample" id="sample" hidden></p>
+  <section id="products">
+    <h2 class="hidden" data-t="productsTitle">Sản phẩm</h2>
+    <div id="product-list"></div>
+  </section>
 
-  <section id="projects">
+  <section id="work">
     <div class="band head">
-      <h2 data-t="projectsTitle">Dự án</h2>
-      <p data-t="projectsHint"></p>
+      <h2 data-t="workTitle">Kinh nghiệm làm việc</h2>
+      <p data-t="workHint"></p>
     </div>
-    <div class="tiles" id="project-list"></div>
+    <div class="tiles" id="work-list"></div>
   </section>
 
   <section id="about" class="band about">
@@ -61,9 +65,9 @@
     <dl id="skills"></dl>
   </section>
 
-  <section id="work" class="band">
-    <h2 data-t="workTitle">Kinh nghiệm</h2>
-    <ol class="jobs" id="job-list"></ol>
+  <section id="education" class="band">
+    <h2 data-t="educationTitle">Học vấn</h2>
+    <ul class="rows" id="education-list"></ul>
   </section>
 </main>
 

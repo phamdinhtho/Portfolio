@@ -74,9 +74,19 @@ h1 { font-size: clamp(54px, 7.2vw, 118px); line-height: .98; }
 .street a:hover .pane { fill: var(--lamp); }
 .street a:hover .sign { fill: var(--road); }
 
-.sample { max-width: none; padding: 12px max(5vw, 18px); background: var(--road); color: #f4efe0; font-size: 15px; }
+/* Sản phẩm */
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 36px 5vw; background: light-dark(var(--c), color-mix(in srgb, var(--c) 24%, #0a2228)); }
+.product h3 { font-size: clamp(38px, 4.4vw, 60px); margin-bottom: 10px; }
+.product .button { color: light-dark(#fff, #0b2b33); }
+.product .button.quiet { color: var(--ink); }
+.product .button:hover { color: #fff; }
+.shots { position: relative; padding-bottom: 6%; }
+.shots img { height: auto; border-radius: 10px; box-shadow: 10px 10px 0 rgb(0 0 0 / .18); }
+.shots .web { width: 88%; }
+.shots .phone { position: absolute; right: 10px; bottom: 0; width: 23%; border: 4px solid #0b1513; border-radius: 16px; }
 
-/* Dự án */
+/* Kinh nghiệm */
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding-bottom: clamp(24px, 3vw, 40px); }
 .head p { color: var(--soft); }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -84,10 +94,10 @@ h1 { font-size: clamp(54px, 7.2vw, 118px); line-height: .98; }
 .tile > svg, .tile > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .tile > div { padding: clamp(22px, 2.6vw, 40px) max(18px, 5vw) clamp(36px, 4vw, 60px); }
 .tile:nth-child(even) > div { padding-left: clamp(18px, 3vw, 48px); }
-.tile p { margin-top: 8px; }
-.tile .tech { font-weight: 600; font-size: 15px; margin-top: 14px; }
-.tile .go { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.tile .go a { font-weight: 600; line-height: 44px; }
+.tile .meta { font-weight: 500; }
+.tile ul, .product ul { margin: 14px 0 0; padding-left: 1.15em; max-width: 62ch; }
+.tile li + li, .product li + li { margin-top: 6px; }
+.tile .tech, .product .tech { font-weight: 600; font-size: 15px; margin-top: 14px; }
 .tile:target h3 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 
 /* Giới thiệu */
@@ -99,16 +109,16 @@ dl div { padding: 16px 0; border-top: 1px solid rgb(244 239 224 / .35); }
 dt { font-weight: 600; color: #ffd766; }
 dd { margin: 2px 0 0; }
 
-/* Kinh nghiệm */
-.jobs { list-style: none; margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; }
-.jobs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2.4fr); gap: 4px 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
-.jobs .place { color: var(--soft); }
-.jobs h3 { font-size: 26px; }
+/* Học vấn */
+.rows { list-style: none; margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2.4fr); align-items: baseline; gap: 4px 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.rows .place { color: var(--soft); }
+.rows h3 { font-size: 26px; }
 
 /* Liên hệ */
 .contact { background: var(--sky); padding-bottom: clamp(36px, 4vw, 56px); }
 .contact p { margin-top: 10px; }
-.mail { display: inline-block; margin: 18px 0 14px; font: 400 clamp(30px, 6.4vw, 92px)/1.1 Lalezar, "Be Vietnam Pro", sans-serif; text-decoration-thickness: 4px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+.mail { display: inline-block; margin: 18px 0 14px; font: 400 clamp(22px, 5.6vw, 84px)/1.1 Lalezar, "Be Vietnam Pro", sans-serif; text-decoration-thickness: 4px; text-underline-offset: 8px; overflow-wrap: anywhere; }
 .mail:hover, .contact li a:hover { color: var(--link); }
 .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; }
 .contact li a { font-weight: 600; line-height: 44px; }
@@ -118,11 +128,12 @@ dd { margin: 2px 0 0; }
   .intro { width: auto; margin-right: max(5vw, 18px); }
   .street { position: static; margin-top: 8px; }
   .street svg { height: clamp(330px, 92vw, 460px); }
-  .tiles, .about, .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .tiles, .product, .about, .rows li { grid-template-columns: minmax(0, 1fr); }
   .tile > div, .tile:nth-child(even) > div { padding-inline: max(5vw, 18px); }
 }
 @media (max-width: 520px) {
   .bar { gap: 0 16px; font-size: 15px; }
+  .bar .minor { display: none; }
   .lang { order: -1; width: 100%; justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) {

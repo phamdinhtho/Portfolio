@@ -1,4 +1,4 @@
-// Tranh phố ở đầu trang và hình minh họa cho từng dự án (SVG).
+// Tranh phố ở đầu trang và hình minh họa cho từng nơi làm việc (SVG).
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -50,7 +50,7 @@ const drawStreet = (() => {
     terrace: (x, w, y) => plant(x + 22, y - 16, 1.1) + plant(x + 52, y - 16, 0.9) + `<path d="M${x + w * 0.5} ${y - 4}v-48h${w * 0.4}v48" stroke="${INK}" stroke-width="3" fill="none"/><path d="M${x + w * 0.56} ${y - 51}h17l3 22h-23zM${x + w * 0.72} ${y - 51}h16v28h-16z" fill="#fff"/><path d="M${x + w * 0.72} ${y - 43}h16v5h-16z" fill="#e4402b"/>` + rail(x + 2, y - 26, w - 4, 24) + rect(x - 6, y - 5, w + 12, 9, "#fff"),
   };
 
-  function house({ x, w, floors, wall, trim, top, win, desk }, project, label) {
+  function house({ x, w, floors, wall, trim, top, win, desk }, job, label) {
     const y = GROUND - SHOP - floors * FLOOR;
     const cols = w >= 180 ? [x + w * 0.27, x + w * 0.73] : [x + w / 2];
     let s = `<g style="--w:${wall}">` + tops[top](x, w, y) + rect(x, y, w, GROUND - y, wall) +
@@ -69,11 +69,11 @@ const drawStreet = (() => {
     s += range(n).map((i) => `<path d="M${x + 4 + i * sw} ${sy + 34}h${sw}v22a${sw / 2} 7 0 0 1-${sw} 0z" fill="${i % 2 ? "#fff" : trim}"/>`).join("") + rect(x + 4, sy + 64, w - 8, 5, "#000", 'opacity=".18"');
     if (label) {
       const size = Math.min(25, (w - 20) / (label.length * 0.5));
-      s += rect(x + 5, sy + 5, w - 4, 34, "#000", 'opacity=".2"') + rect(x + 1, sy, w - 2, 34, project ? "var(--red)" : "#12625a", project ? 'class="sign"' : "") +
+      s += rect(x + 5, sy + 5, w - 4, 34, "#000", 'opacity=".2"') + rect(x + 1, sy, w - 2, 34, job ? "var(--red)" : "#12625a", job ? 'class="sign"' : "") +
         `<text x="${x + w / 2}" y="${sy + 18}" text-anchor="middle" dominant-baseline="central" font-size="${size.toFixed(1)}" fill="#fff">${esc(label)}</text>`;
     }
     s += "</g>";
-    return project ? `<a href="#${esc(project.id)}" tabindex="-1">${s}</a>` : s;
+    return job ? `<a href="#${esc(job.id)}" tabindex="-1">${s}</a>` : s;
   }
 
   const tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0C-3-40-6-70-4-110h9C4-70 4-40 10 0z" fill="#6b4226"/><path d="M0-70 24-104" stroke="#6b4226" stroke-width="6"/><g fill="var(--leaf)"><circle cx="-30" cy="-118" r="34"/><circle cx="32" cy="-122" r="38"/><circle cx="4" cy="-152" r="42"/></g><g fill="var(--leaf-lit)"><circle cx="-36" cy="-128" r="22"/><circle cx="-6" cy="-166" r="27"/><circle cx="24" cy="-136" r="20"/></g></g>`;
@@ -83,8 +83,8 @@ const drawStreet = (() => {
 
   const stool = (x, c) => `<path d="M${x} 576h24l4 24h-6l-2-14h-16l-2 14h-6z" fill="${c}"/>` + rect(x - 2, 573, 28, 5, c, 'rx="2"');
 
-  return (projects, t, alt) => {
-    const p = projects, sign = (i) => (p[i] ? t(p[i].sign) : "");
+  return (jobs, product, t, alt) => {
+    const p = jobs, sign = (i) => (p[i] ? t(p[i].sign) : "");
     const wall = (i, fallback) => (p[i] ? p[i].color : fallback);
     const far = [[0, 250], [84, 310], [176, 270], [300, 330], [392, 285], [520, 350], [640, 430], [860, 560], [1010, 500], [1230, 570], [1340, 470]];
     return `<svg viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${esc(alt)}">
@@ -93,11 +93,11 @@ const drawStreet = (() => {
       ${house({ x: -14, w: 152, floors: 1, wall: "#f7b7a3", trim: "#12625a", top: "roof", win: ["shutter"] }, null, "PHỞ")}
       ${house({ x: 138, w: 186, floors: 1, wall: wall(3, "#fff0cf"), trim: "#2d6ea8", top: "terrace", win: ["grid"] }, p[3], sign(3))}
       ${house({ x: 324, w: 138, floors: 1, wall: "#9fd0e8", trim: "#e4402b", top: "gable", win: ["arch"] }, null, "TẠP HÓA")}
-      ${house({ x: 590, w: 162, floors: 2, wall: wall(0, "#8fd6c4"), trim: "#12625a", top: "roof", win: ["shutter", "balcony"] }, p[0], sign(0))}
+      ${house({ x: 590, w: 162, floors: 2, wall: wall(2, "#8fd6c4"), trim: "#12625a", top: "roof", win: ["shutter", "balcony"] }, p[2], sign(2))}
       ${house({ x: 752, w: 134, floors: 3, wall: "#fff6e2", trim: "#c4502f", top: "gable", win: ["arch", "balcony", "shutter"] }, null, "CÀ PHÊ")}
-      ${house({ x: 886, w: 194, floors: 4, wall: wall(1, "#ff9a7d"), trim: "#12625a", top: "tank", win: ["grid", "shutter", "arch", "shutter"] }, p[1], sign(1))}
-      ${house({ x: 1080, w: 146, floors: 3, wall: "#f6d77a", trim: "#12625a", top: "terrace", win: ["desk", "balcony", "shutter"], desk: 0 }, null, "SỬA XE")}
-      ${house({ x: 1226, w: 190, floors: 4, wall: wall(2, "#a5cdf2"), trim: "#c4502f", top: "gable", win: ["arch", "grid", "shutter", "arch"] }, p[2], sign(2))}
+      ${house({ x: 886, w: 194, floors: 4, wall: wall(0, "#ff9a7d"), trim: "#12625a", top: "tank", win: ["grid", "shutter", "arch", "shutter"] }, p[0], sign(0))}
+      ${house({ x: 1080, w: 146, floors: 3, wall: "#f6d77a", trim: "#12625a", top: "terrace", win: ["desk", "balcony", "shutter"], desk: 0 }, product, product ? t(product.sign) : "SỬA XE")}
+      ${house({ x: 1226, w: 190, floors: 4, wall: wall(1, "#a5cdf2"), trim: "#c4502f", top: "gable", win: ["arch", "grid", "shutter", "arch"] }, p[1], sign(1))}
       ${house({ x: 1416, w: 130, floors: 2, wall: "#f7b7a3", trim: "#12625a", top: "roof", win: ["shutter"] }, null, "")}
       ${rect(0, GROUND, 1440, 22, "var(--walk)")}${rect(0, GROUND + 20, 1440, 4, "#000", 'opacity=".25"')}${rect(0, GROUND + 24, 1440, 24, "var(--road)")}
       <g fill="none" stroke="${INK}" stroke-width="2.500"><path d="M-10 330Q250 420 546 318M-10 344Q250 440 546 326M-10 352Q260 420 546 334M546 318Q800 420 1074 312 1290 400 1450 330M546 326Q800 446 1074 320 1290 420 1450 342M546 334Q820 410 1074 328 1280 440 1450 350"/><circle cx="546" cy="352" r="15"/><circle cx="549" cy="355" r="11"/></g>
@@ -113,19 +113,26 @@ const drawArt = (() => {
   const INK = "#12332f", line = (x, y, w, h = 8, c = "#c9d6d3") => rect(x, y, w, h, c, `rx="${h / 2}"`);
   const frame = (body) => rect(86, 56, 480, 330, "#000", 'opacity=".16"') + rect(76, 46, 480, 330, "#fff", 'rx="6"') + body;
   const art = {
-    orders: () => frame(rect(76, 46, 112, 330, "#12625a", 'rx="6"') + [84, 112, 140, 168].map((y, i) => line(94, y, [64, 50, 70, 44][i], 9, i === 1 ? "#ffd766" : "#8fd6c4")).join("") +
-      [[0, "#ffd766"], [1, "#8fd6c4"], [2, "#ff9a7d"]].map(([i, c]) => rect(206 + i * 112, 66, 100, 62, c, 'rx="4"') + line(216 + i * 112, 80, 44, 7, INK) + line(216 + i * 112, 98, 66, 14, INK)).join("") +
-      range(6).map((i) => line(206, 156 + i * 32, 92 + ((i * 37) % 50)) + line(384, 156 + i * 32, 48) + rect(470, 149 + i * 32, 62, 21, i % 3 === 1 ? "#ff9a7d" : "#bfe8dd", 'rx="10"')).join("")),
-    booking: () => rect(228, 40, 200, 380, "#000", 'opacity=".18" rx="28"') + rect(216, 28, 200, 380, INK, 'rx="28"') + rect(225, 37, 182, 362, "#fff", 'rx="20"') + rect(284, 44, 64, 12, INK, 'rx="6"') +
-      line(242, 78, 96, 12, INK) + `<circle cx="258" cy="122" r="15" fill="#ffd766"/><circle cx="300" cy="122" r="15" fill="#8fd6c4"/><circle cx="342" cy="122" r="15" fill="#a5cdf2"/><circle cx="300" cy="122" r="20" fill="none" stroke="#e4402b" stroke-width="3"/>` +
-      range(28).map((i) => rect(242 + (i % 7) * 22, 160 + Math.floor(i / 7) * 24, 16, 16, i === 17 ? "#e4402b" : i % 5 === 2 ? "#e3eae8" : "#ffd3c6", 'rx="4"')).join("") + range(6).map((i) => rect(242 + (i % 3) * 50, 270 + Math.floor(i / 3) * 34, 44, 26, i === 1 ? INK : "#e3eae8", 'rx="6"')).join("") +
-      rect(458, 92, 150, 66, "#fff", 'rx="10"') + line(474, 110, 88, 9, INK) + line(474, 130, 112) + rect(38, 206, 142, 66, "#fff", 'rx="10"') + `<circle cx="64" cy="239" r="13" fill="#12625a"/><path d="M58 239l5 5 8-10" stroke="#fff" stroke-width="3" fill="none"/>` + line(88, 226, 70, 9, INK) + line(88, 244, 52),
-    map: () => rect(0, 0, 640, 360, "#dcebd2") + `<path d="M-10 250C120 210 180 330 330 280S560 300 660 210V370H-10z" fill="#6fb3df"/><g stroke="#fff" fill="none" stroke-width="16"><path d="M-10 90 660 150M120-10 190 240M340-10 310 290M520-10 560 240M-10 190 320 170 660 60"/></g><g stroke="#f6d77a" stroke-width="9" fill="none"><path d="M-10 90 660 150"/></g><path d="M215 40l90 6-6 60-76-8z" fill="#9fce8f"/>` +
-      [[170, 128, "#e4402b", 1], [326, 152, "#12625a", 1.5], [470, 96, "#e4402b", 1], [552, 190, "#2d6ea8", 1]].map(([x, y, c, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="1" rx="12" ry="4" opacity=".25"/><path d="M0 0C-8-16-20-24-20-38a20 20 0 0 1 40 0C20-24 8-16 0 0z" fill="${c}"/><circle cy="-38" r="8" fill="#fff"/></g>`).join("") +
-      rect(372, 196, 168, 84, "#fff", 'rx="8"') + rect(384, 208, 48, 60, "#ff9a7d", 'rx="5"') + `<path d="M392 238h32c0 12-7 18-16 18s-16-6-16-18z" fill="#fff"/><path d="M402 232c-4-6 4-8 0-14M412 232c-4-6 4-8 0-14" stroke="#fff" stroke-width="3" fill="none"/>` + line(444, 214, 78, 10, INK) + line(444, 234, 60) + line(444, 250, 40, 8, "#f6d77a"),
+    // Nhiều nguồn dữ liệu -> kho dữ liệu -> dashboard
+    data: () => `<path d="M128 92C190 92 170 190 232 190M128 190H232M128 288C190 288 170 190 232 190M330 190h60" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>` +
+      [[58, "#ffd766"], [156, "#fff"], [254, "#ff9a7d"]].map(([y, c]) => rect(50, y + 6, 84, 68, "#000", 'opacity=".14" rx="8"') + rect(44, y, 84, 68, c, 'rx="8"') + line(56, y + 14, 42, 9, INK) + line(56, y + 32, 60, 7, "#12332f55") + line(56, y + 47, 50, 7, "#12332f55")).join("") +
+      `<path d="M228 120v140c0 34 106 34 106 0V120z" fill="#12625a"/><path d="M300 120v161c20-4 34-11 34-21V120z" fill="#000" opacity=".18"/><g fill="none" stroke="#8fd6c4" stroke-width="5"><path d="M228 168c0 34 106 34 106 0M228 214c0 34 106 34 106 0"/></g><ellipse cx="281" cy="120" rx="53" ry="22" fill="#1d8577"/>` +
+      rect(396, 64, 210, 262, "#000", 'opacity=".16" rx="8"') + rect(388, 56, 210, 262, "#fff", 'rx="8"') + line(406, 76, 92, 11, INK) +
+      [52, 84, 66, 118, 100].map((h, i) => rect(408 + i * 35, 236 - h, 24, h, i === 3 ? "#e4402b" : "#8fd6c4", 'rx="3"')).join("") + rect(404, 236, 178, 3, INK) + line(406, 258, 150) + line(406, 278, 110),
+    // Đơn bảo hiểm xe trên web
+    policy: () => frame(rect(76, 46, 480, 34, INK, 'rx="6"') + ["#e4402b", "#ffd766", "#8fd6c4"].map((c, i) => `<circle cx="${96 + i * 18}" cy="63" r="5.500" fill="${c}"/>`).join("") +
+      line(100, 104, 130, 13, INK) + range(4).map((i) => line(100, 138 + i * 48, 60 + ((i * 23) % 40), 7) + rect(100, 151 + i * 48, 178, 24, "#eef2f1", 'rx="5"')).join("") +
+      rect(304, 104, 228, 256, "#ffe1d6", 'rx="8"') + `<ellipse cx="418" cy="282" rx="96" ry="7" opacity=".18"/><path d="M326 262c0-18 8-24 26-27l22-28c5-6 10-8 18-8h44c9 0 15 3 20 9l21 27c20 3 30 8 30 27v12H326z" fill="#e4402b"/><path d="M326 262h181v12H326z" fill="#b32a18"/><path d="M366 234l17-21c3-4 6-5 11-5h17v26zM419 208h16c6 0 9 2 12 6l15 20h-43z" fill="#cfe8f2"/><circle cx="504" cy="250" r="5" fill="#ffd766"/>` +
+      [366, 466].map((x) => `<circle cx="${x}" cy="272" r="19" fill="#1b2322"/><circle cx="${x}" cy="272" r="9" fill="#cfdcdd"/>`).join("") +
+      `<path d="M418 112c12 9 24 12 36 12 0 34-8 52-36 64-28-12-36-30-36-64 12 0 24-3 36-12z" fill="#12625a"/><path d="M403 150l11 11 20-23" fill="none" stroke="#fff" stroke-width="7"/>`),
+    // Ruộng lúa dưới chiếc ô: bảo hiểm cho nông nghiệp
+    field: () => rect(0, 0, 640, 360, "#cfe6f7") + `<circle cx="118" cy="84" r="40" fill="#ffd766"/><path d="M-10 190C70 110 150 130 220 176 300 90 420 100 480 168 540 130 600 130 660 170V370H-10z" fill="#7fb9a4"/><path d="M-10 214C120 178 260 206 360 196S560 186 660 208V370H-10z" fill="#b9cf5a"/><path d="M-10 262C140 226 330 262 660 238V370H-10z" fill="#93b840"/><path d="M-10 316C180 280 420 318 660 290V370H-10z" fill="#6f9c34"/>` +
+      `<path d="M338 92v196c0 22-30 22-30 2" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M196 190c6-70 66-118 142-118s136 48 142 118c-16-16-34-16-47 0-13-16-35-16-48 0-13-16-34-16-47 0-13-16-34-16-47 0-13-16-35-16-48 0-13-16-31-16-47 0z" fill="#e4402b"/><path d="M338 72c76 0 136 48 142 118-16-16-34-16-47 0-4-50-40-96-95-118z" fill="#b32a18"/><path d="M338 72c-28 30-46 70-47 118 13-16 34-16 47 0 13-16 34-16 47 0-1-48-19-88-47-118z" fill="#fff"/><circle cx="338" cy="70" r="7" fill="${INK}"/>` +
+      range(15).map((i) => { const x = 14 + i * 45, y = 350 - (i % 2) * 16; return `<path d="M${x} ${y + 20}C${x} ${y - 14} ${x - 4} ${y - 26} ${x - 14} ${y - 38}M${x} ${y + 20}C${x} ${y - 14} ${x + 4} ${y - 30} ${x + 16} ${y - 40}M${x} ${y + 20}V${y - 46}" stroke="#4d7a24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x + 16} ${y - 40}q9 3 8 15M${x - 14} ${y - 38}q-9 3-8 15" stroke="#ffd766" stroke-width="6" fill="none" stroke-linecap="round"/>`; }).join(""),
+    // API viết bằng Spring Boot
     code: () => rect(86, 56, 480, 330, "#000", 'opacity=".16"') + rect(76, 46, 480, 330, INK, 'rx="6"') + ["#e4402b", "#ffd766", "#8fd6c4"].map((c, i) => `<circle cx="${98 + i * 20}" cy="66" r="6" fill="${c}"/>`).join("") +
-      `<g font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#f4efe0"><text x="98" y="118"><tspan fill="#ff9a7d">import</tspan> { docSoTien } <tspan fill="#ff9a7d">from</tspan></text><text x="98" y="146" fill="#ffd766">"doc-so-tien"</text><text x="98" y="196">docSoTien(<tspan fill="#a5cdf2">1_205_000</tspan>)</text></g>` +
-      rect(98, 222, 436, 96, "#1f4a45", 'rx="6"') + `<g font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="21" fill="#8fd6c4"><text x="116" y="262">một triệu hai trăm linh năm</text><text x="116" y="294">nghìn đồng</text></g>`,
+      `<g font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#f4efe0"><text x="98" y="116" fill="#ffd766">@RestController</text><text x="98" y="143"><tspan fill="#ff9a7d">class</tspan> HelloController {</text><text x="121" y="176"><tspan fill="#ffd766">@GetMapping</tspan>(<tspan fill="#8fd6c4">"/hello"</tspan>)</text><text x="121" y="203">String hello() {</text><text x="144" y="230"><tspan fill="#ff9a7d">return</tspan> <tspan fill="#8fd6c4">"Xin chào"</tspan>;</text><text x="121" y="257">}</text></g>` +
+      rect(98, 280, 436, 60, "#1f4a45", 'rx="6"') + `<g font-family="ui-monospace, Menlo, monospace" font-size="19"><text x="116" y="317" fill="#8fd6c4">200 OK</text><text x="206" y="317" fill="#f4efe0">Xin chào</text></g>`,
   };
   return (kind) => `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${(art[kind] || art.code)()}</svg>`;
 })();

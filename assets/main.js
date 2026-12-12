@@ -19,27 +19,40 @@
     $("name").textContent = t(c.name);
     $("role").textContent = t(c.role);
     $("tagline").textContent = t(c.tagline);
-    $("sample").hidden = !c.isSample;
-    $("sample").textContent = t(c.ui.sample);
-    $("street").innerHTML = drawStreet(c.projects, t, t(c.ui.streetAlt));
+    $("street").innerHTML = drawStreet(c.work, c.products[0], t, t(c.ui.streetAlt));
 
-    $("project-list").innerHTML = c.projects.map((p) => `
-      <article class="tile" id="${esc(p.id)}" style="--c:${esc(p.color)}">
-        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(t(p.title))}" loading="lazy">` : drawArt(p.art)}
+    $("product-list").innerHTML = c.products.map((p) => `
+      <article class="band product" id="${esc(p.id)}" style="--c:${esc(p.color)}">
         <div>
           <h3>${esc(t(p.title))}</h3>
           <p>${esc(t(p.text))}</p>
+          <ul>${t(p.points).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
           <p class="tech">${p.tech.map(esc).join(", ")}</p>
-          ${p.links.length ? `<p class="go">${p.links.map(link).join("")}</p>` : ""}
+          <p class="actions">${p.links.map((l, i) => `<a class="button ${i ? "quiet" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("")}</p>
+        </div>
+        <div class="shots">
+          <img class="web" src="${esc(t(p.web))}" width="1600" height="900" alt="${esc(`${t(p.title)}, ${t(c.ui.shotWeb)}`)}">
+          <img class="phone" src="${esc(t(p.phone))}" width="585" height="1266" alt="${esc(`${t(p.title)}, ${t(c.ui.shotPhone)}`)}">
+        </div>
+      </article>`).join("");
+
+    $("work-list").innerHTML = c.work.map((w) => `
+      <article class="tile" id="${esc(w.id)}" style="--c:${esc(w.color)}">
+        ${w.image ? `<img src="${esc(w.image)}" alt="" loading="lazy">` : drawArt(w.art)}
+        <div>
+          <h3>${esc(t(w.place))}</h3>
+          ${[w.about, w.role, w.time].map(t).filter(Boolean).map((s) => `<p class="meta">${esc(s)}</p>`).join("")}
+          <ul>${t(w.points).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+          <p class="tech">${w.tech.map(esc).join(", ")}</p>
         </div>
       </article>`).join("");
 
     $("about-text").innerHTML = t(c.about).map((s) => `<p>${esc(s)}</p>`).join("");
-    $("skills").innerHTML = c.skills.map((s) => `<div><dt>${esc(t(s.name))}</dt><dd>${s.items.map(esc).join(", ")}</dd></div>`).join("");
-    $("job-list").innerHTML = c.jobs.map((j) => `
-      <li><span class="place">${esc(t(j.time))}</span>
-        <div><h3>${esc(t(j.title))}</h3><p class="place">${esc(t(j.place))}</p></div>
-        <p>${esc(t(j.text))}</p></li>`).join("");
+    $("skills").innerHTML = c.skills.map((s) => `<div><dt>${esc(t(s.name))}</dt><dd>${s.items.map((i) => esc(t(i))).join(", ")}</dd></div>`).join("");
+    $("education-list").innerHTML = c.education.map((e) => `
+      <li><span class="place">${esc(t(e.time))}</span>
+        <h3>${esc(t(e.title))}</h3>
+        <p>${esc(t(e.place))}</p></li>`).join("");
 
     $("contact-text").textContent = t(c.contact.text);
     $("mail").textContent = c.contact.email;
@@ -54,6 +67,6 @@
   const wanted = [new URLSearchParams(location.search).get("lang"), read()].find((v) => v === "vi" || v === "en");
   lang = wanted || (navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en");
   render();
-  // Phần tử dự án vừa được tạo nên phải tự cuộn tới khi mở link có #id
+  // Các ô kinh nghiệm vừa được tạo nên phải tự cuộn tới khi mở link có #id
   if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }

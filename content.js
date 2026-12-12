@@ -1,164 +1,225 @@
 // TOÀN BỘ NỘI DUNG CỦA TRANG NẰM Ở FILE NÀY.
 // Chữ cần hai ngôn ngữ thì viết { vi: "...", en: "..." }; chữ giống nhau thì viết "..." là đủ.
-// Thay xong nội dung thật, đổi isSample thành false để ẩn dòng "nội dung mẫu".
 
 const CONTENT = {
-  isSample: true,
-
-  name: { vi: "Phạm Đình Thọ", en: "Phạm Đình Thọ" },
-  role: { vi: "Lập trình viên web", en: "Web developer" },
+  name: "Phạm Đình Thơ",
+  role: { vi: "Lập trình viên phần mềm", en: "Software developer" },
   tagline: {
-    vi: "Mình làm phần mềm cho cửa hàng, phòng khám và những đội nhỏ cần công cụ dễ dùng.",
-    en: "I build software for shops, clinics and small teams that need tools people can just use.",
+    vi: "Mình xây API và hệ thống dữ liệu cho ngành bảo hiểm, chủ yếu bằng Node.js, TypeScript và PostgreSQL.",
+    en: "I build APIs and data systems for the insurance industry, mostly with Node.js, TypeScript and PostgreSQL.",
   },
 
-  // Mỗi dự án là một căn nhà trên phố ở đầu trang. Trang vẽ tối đa 4 biển hiệu.
+  // Sản phẩm đầu tiên có biển hiệu đỏ ở căn nhà có người ngồi code.
+  // web, phone: ảnh chụp màn hình máy tính (16:9) và điện thoại
+  products: [
+    {
+      id: "so-cham-cong",
+      sign: { vi: "SỔ CHẤM CÔNG", en: "SỔ CHẤM CÔNG" },
+      color: "#46d39a",
+      web: { vi: "assets/so-cham-cong-web-vi.webp", en: "assets/so-cham-cong-web-en.webp" },
+      phone: { vi: "assets/so-cham-cong-phone-vi.webp", en: "assets/so-cham-cong-phone-en.webp" },
+      title: "Sổ Chấm Công",
+      text: {
+        vi: "Ứng dụng chấm công cho cá nhân và cho cả đội. Người dùng tự khai loại công, hệ số và đơn giá; ứng dụng tính tổng công, thu nhập và thực nhận theo đúng kỳ lương.",
+        en: "A timekeeping app for individuals and whole teams. Users set their own work types, multipliers and rates; the app works out total workdays, income and take-home pay for each pay period.",
+      },
+      points: {
+        vi: [
+          "Chủ đội chấm công thay cho từng người, xem bảng công cả kỳ và in phiếu công để hai bên ký.",
+          "Bản Android chấm được khi mất mạng, có mạng thì đồng bộ lại.",
+          "Xuất phiếu công PDF và bảng công CSV; có nhật ký ghi lại ai sửa gì, vì sao.",
+        ],
+        en: [
+          "Owners log work for each team member, see the full period in one table and print timesheets for both sides to sign.",
+          "The Android app works offline and syncs once the connection is back.",
+          "Exports PDF timesheets and CSV tables, with an activity log of who changed what and why.",
+        ],
+      },
+      tech: ["Next.js", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Flutter"],
+      links: [
+        { label: { vi: "Mở bản web", en: "Open the web app" }, url: "https://so-cham-cong-web.vercel.app" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.sochamcong.so_cham_cong_app" },
+      ],
+    },
+  ],
+
+  // Mỗi nơi làm việc là một căn nhà có biển hiệu đỏ trên phố ở đầu trang (tối đa 4 căn).
   // sign:  chữ ngắn trên biển hiệu
-  // art:   hình minh họa có sẵn: "orders" | "booking" | "map" | "code"
-  // image: muốn dùng ảnh chụp thật thì ghi đường dẫn, ví dụ "assets/du-an-1.png"
-  // links: để trống [] nếu chưa có liên kết
-  projects: [
+  // art:   hình minh họa có sẵn: "data" | "policy" | "field" | "code"
+  // image: muốn dùng ảnh thật thì ghi đường dẫn, ví dụ "assets/firis.png"
+  // time, role: để "" nếu không muốn hiện
+  work: [
     {
-      id: "so-ban-hang",
-      sign: { vi: "SỔ BÁN HÀNG", en: "SHOP LEDGER" },
+      id: "firis",
+      sign: "FIRIS",
       color: "#8fd6c4",
-      art: "orders",
+      art: "data",
       image: "",
-      title: { vi: "Sổ bán hàng", en: "Shop ledger" },
-      text: {
-        vi: "Ứng dụng web ghi đơn, theo dõi tồn kho và công nợ cho cửa hàng nhỏ. Vẫn ghi được đơn khi mất mạng và tự đồng bộ khi có lại.",
-        en: "A web app for small shops to record orders, stock and customer debt. It keeps taking orders offline and syncs once the connection is back.",
+      place: "FIRIS",
+      about: { vi: "Tư vấn định phí bảo hiểm và khoa học dữ liệu", en: "Insurance pricing and data science consultancy" },
+      role: "",
+      time: { vi: "3/2025 – hiện tại", en: "Mar 2025 – present" },
+      points: {
+        vi: [
+          "Xây dựng và tối ưu hệ thống backend cho phân tích rủi ro và định phí bảo hiểm.",
+          "Thiết kế, duy trì kho dữ liệu tích hợp nhiều nguồn; triển khai pipeline ETL và lưu trữ trên S3.",
+          "Phát triển RESTful API cho các dashboard phân tích và hệ thống định phí nội bộ.",
+          "Làm dashboard gọn nhẹ bằng React và Ant Design để trực quan hóa dữ liệu và báo cáo nội bộ.",
+        ],
+        en: [
+          "Build and optimise backend systems for insurance risk analysis and pricing.",
+          "Design and maintain a data warehouse fed by multiple sources, with ETL pipelines and storage on S3.",
+          "Develop RESTful APIs for analytics dashboards and internal pricing systems.",
+          "Build lightweight React and Ant Design dashboards for data visualisation and internal reports.",
+        ],
       },
-      tech: ["React", "Node.js", "PostgreSQL"],
-      links: [],
+      tech: ["Node.js", "TypeScript", "Sequelize", "PostgreSQL", "DuckDB", "Amazon S3", "React", "Ant Design"],
     },
     {
-      id: "dat-lich-kham",
-      sign: { vi: "ĐẶT LỊCH KHÁM", en: "CLINIC BOOKING" },
+      id: "mobisure",
+      sign: "MOBISURE",
       color: "#ff9a7d",
-      art: "booking",
+      art: "policy",
       image: "",
-      title: { vi: "Đặt lịch khám", en: "Clinic booking" },
-      text: {
-        vi: "Bệnh nhân chọn bác sĩ và giờ trống trên điện thoại. Lễ tân thấy lịch cập nhật ngay và gửi tin nhắc trước giờ hẹn.",
-        en: "Patients pick a doctor and an open slot on their phone. The front desk sees the schedule update right away and sends reminders.",
+      place: "Mobisure",
+      about: { vi: "Công ty môi giới bảo hiểm", en: "Insurance brokerage" },
+      role: "",
+      time: { vi: "1/2023 – 3/2025", en: "Jan 2023 – Mar 2025" },
+      points: {
+        vi: [
+          "Phát triển và bảo trì các tính năng backend có khả năng mở rộng.",
+          "Thiết kế lược đồ cơ sở dữ liệu tối ưu và quản lý luồng dữ liệu.",
+          "Tích hợp giao diện React, Next.js với API backend.",
+          "Gỡ lỗi và tối ưu để hệ thống nhanh và ổn định hơn.",
+        ],
+        en: [
+          "Developed and maintained scalable backend features.",
+          "Designed efficient database schemas and managed data flows.",
+          "Integrated React and Next.js front ends with backend APIs.",
+          "Improved system performance and stability through debugging and tuning.",
+        ],
       },
-      tech: ["Next.js", "NestJS", "Redis"],
-      links: [],
+      tech: ["TypeScript", "JavaScript", "Express.js", "Sequelize", "PostgreSQL", "Next.js", "React", "GitLab"],
     },
     {
-      id: "ban-do-quan-quen",
-      sign: { vi: "QUÁN QUEN", en: "LOCAL EATS" },
+      id: "abic",
+      sign: "ABIC",
       color: "#a5cdf2",
-      art: "map",
+      art: "field",
       image: "",
-      title: { vi: "Bản đồ quán quen", en: "Local eats map" },
-      text: {
-        vi: "Bản đồ để nhóm bạn cùng ghim quán ăn, ghi món nên gọi và lọc theo khoảng cách hoặc giờ mở cửa.",
-        en: "A shared map where friends pin places to eat, note what to order, and filter by distance or opening hours.",
+      place: "ABIC",
+      about: { vi: "Tổng công ty Cổ phần Bảo hiểm Ngân hàng Nông nghiệp", en: "Agriculture Bank Insurance Joint Stock Corporation" },
+      role: "",
+      time: "", // CV chưa ghi thời gian
+      points: {
+        vi: [
+          "Triển khai và nâng cấp các dịch vụ backend cho hoạt động kinh doanh cốt lõi.",
+          "Mô hình hóa và hoàn thiện cấu trúc cơ sở dữ liệu, giữ tính nhất quán và khả năng mở rộng.",
+          "Phối hợp với đội frontend để bàn giao tính năng xuyên suốt hệ thống.",
+          "Giám sát, xử lý sự cố, review code và góp phần cải thiện tiêu chuẩn phát triển.",
+        ],
+        en: [
+          "Delivered and upgraded backend services for core business operations.",
+          "Modelled and refined the database structure for consistency and scalability.",
+          "Worked with the front-end team to ship features end to end.",
+          "Monitored and troubleshot systems, reviewed code and helped improve development standards.",
+        ],
       },
-      tech: ["Vue", "MapLibre", "Firebase"],
-      links: [],
+      tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Sequelize", "React", "Next.js", "GitLab"],
     },
     {
-      id: "doc-so-tien",
-      sign: { vi: "ĐỌC SỐ TIỀN", en: "VND WORDS" },
+      id: "tma",
+      sign: "TMA",
       color: "#fff0cf",
       art: "code",
       image: "",
-      title: { vi: "Đọc số tiền", en: "VND in words" },
-      text: {
-        vi: "Thư viện nhỏ chuyển số tiền thành chữ tiếng Việt để in hóa đơn, xử lý đúng các trường hợp lẻ, mốt, lăm.",
-        en: "A small library that writes Vietnamese đồng amounts out in words for invoices, including the irregular number forms.",
+      place: "TMA Solutions",
+      about: "",
+      role: { vi: "Lập trình viên backend", en: "Backend developer" },
+      time: { vi: "6/2022 – 12/2022", en: "Jun 2022 – Dec 2022" },
+      points: {
+        vi: [
+          "Tham gia phát triển backend và các buổi thảo luận của nhóm.",
+          "Xây dựng và bảo trì API, đảm bảo tích hợp hệ thống hiệu quả.",
+          "Hỗ trợ thao tác với cơ sở dữ liệu và tối ưu hiệu năng.",
+          "Phối hợp gỡ lỗi, nâng cao độ ổn định của hệ thống.",
+        ],
+        en: [
+          "Took part in backend development and team discussions.",
+          "Built and maintained APIs for reliable system integration.",
+          "Supported database operations and performance tuning.",
+          "Helped debug issues and improve system stability.",
+        ],
       },
-      tech: ["TypeScript", "Vitest"],
-      links: [],
+      tech: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "MySQL", "GitLab"],
     },
   ],
 
   about: {
     vi: [
-      "Mình thích bắt đầu từ việc ngồi xem người ta làm việc, rồi mới viết dòng code đầu tiên.",
-      "Phần lớn thời gian mình làm giao diện web và API phía sau. Mình quan tâm đến tốc độ tải trang, chữ dễ đọc và code mà người khác mở ra vẫn hiểu.",
+      "Mình là lập trình viên web thiên về backend, thành thạo Node.js và thiết kế cơ sở dữ liệu.",
+      "Mình cũng làm giao diện bằng React và Next.js cho các công cụ nội bộ và dashboard, nên phối hợp dễ dàng giữa hai phía. Mình chú trọng chi tiết và luôn sẵn sàng học công nghệ mới.",
     ],
     en: [
-      "I like to watch how people actually work before I write the first line of code.",
-      "Most of my time goes into web interfaces and the APIs behind them. I care about fast pages, readable text and code the next person can follow.",
+      "I am a backend-leaning web developer, proficient in Node.js and database design.",
+      "I also build React and Next.js interfaces for internal tools and dashboards, so I can work comfortably across both sides. I pay attention to detail and am always ready to learn new technology.",
     ],
   },
 
   skills: [
-    { name: { vi: "Giao diện", en: "Front end" }, items: ["TypeScript", "React", "Next.js", "Vue", "CSS"] },
-    { name: { vi: "Máy chủ", en: "Back end" }, items: ["Node.js", "NestJS", "PostgreSQL", "Redis"] },
-    { name: { vi: "Công cụ", en: "Tooling" }, items: ["Git", "Docker", "GitHub Actions", "Figma"] },
+    { name: "Backend", items: ["Node.js (Express.js)", "TypeScript", "Java", "Spring Boot", "C#"] },
+    { name: { vi: "Frontend (cơ bản)", en: "Frontend (basic)" }, items: ["React", "Next.js", "Ant Design", "HTML", "CSS"] },
+    { name: { vi: "Cơ sở dữ liệu", en: "Databases" }, items: ["PostgreSQL", "MySQL"] },
+    {
+      name: { vi: "Ngoại ngữ", en: "Languages" },
+      items: [
+        { vi: "Tiếng Việt (bản ngữ)", en: "Vietnamese (native)" },
+        { vi: "Tiếng Anh (trung cấp)", en: "English (intermediate)" },
+      ],
+    },
   ],
 
-  jobs: [
+  education: [
     {
-      time: { vi: "2024 đến nay", en: "2024 to now" },
-      title: { vi: "Lập trình viên full-stack", en: "Full-stack developer" },
-      place: { vi: "Công ty mẫu A", en: "Sample company A" },
-      text: {
-        vi: "Phát triển hệ thống đặt lịch và trang quản trị, từ thiết kế dữ liệu đến giao diện.",
-        en: "Building a booking system and its admin site, from data model to interface.",
-      },
-    },
-    {
-      time: "2022 – 2024",
-      title: { vi: "Lập trình viên front-end", en: "Front-end developer" },
-      place: { vi: "Công ty mẫu B", en: "Sample company B" },
-      text: {
-        vi: "Làm trang bán hàng và bộ thành phần giao diện dùng chung cho nhiều sản phẩm.",
-        en: "Worked on an online store and a component library shared across products.",
-      },
-    },
-    {
-      time: "2018 – 2022",
-      title: { vi: "Sinh viên Công nghệ thông tin", en: "Information Technology student" },
-      place: { vi: "Trường đại học mẫu", en: "Sample university" },
-      text: {
-        vi: "Đồ án tốt nghiệp về ứng dụng web chạy được khi mất mạng.",
-        en: "Final project on web apps that keep working offline.",
-      },
+      time: "2019 – 2023",
+      title: { vi: "Cử nhân Kỹ thuật Phần mềm", en: "Bachelor of Software Engineering" },
+      place: { vi: "Trường Đại học Quy Nhơn", en: "Quy Nhon University" },
     },
   ],
 
   contact: {
     text: {
-      vi: "Bạn có dự án hoặc vị trí phù hợp? Gửi email cho mình.",
-      en: "Have a project or a role in mind? Send me an email.",
+      vi: "Muốn trao đổi công việc, bạn gửi email cho mình. Mình ở Quy Nhơn, Gia Lai.",
+      en: "To talk about work, send me an email. I am based in Quy Nhon, Gia Lai, Vietnam.",
     },
-    email: "email@example.com",
-    links: [
-      { label: "GitHub", url: "https://github.com/" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/" },
-    ],
+    email: "phamdinhtho.0105@gmail.com",
+    links: [{ label: "GitHub", url: "https://github.com/phamdinhtho" }],
   },
 
   // Chữ trên menu, nút và tiêu đề
   ui: {
-    skip: { vi: "Tới phần dự án", en: "Skip to projects" },
-    navProjects: { vi: "Dự án", en: "Projects" },
-    navAbout: { vi: "Giới thiệu", en: "About" },
+    skip: { vi: "Tới phần sản phẩm", en: "Skip to products" },
+    navProducts: { vi: "Sản phẩm", en: "Products" },
     navWork: { vi: "Kinh nghiệm", en: "Experience" },
+    navAbout: { vi: "Giới thiệu", en: "About" },
+    navEducation: { vi: "Học vấn", en: "Education" },
     navContact: { vi: "Liên hệ", en: "Contact" },
     ctaContact: { vi: "Liên hệ", en: "Get in touch" },
-    ctaProjects: { vi: "Xem dự án", en: "See projects" },
-    projectsTitle: { vi: "Dự án", en: "Projects" },
-    projectsHint: {
-      vi: "Mỗi biển hiệu đỏ trên phố là một dự án ở đây.",
-      en: "Each red shop sign on the street is one of these projects.",
+    ctaProducts: { vi: "Xem sản phẩm", en: "See my product" },
+    productsTitle: { vi: "Sản phẩm", en: "Products" },
+    shotWeb: { vi: "màn hình máy tính", en: "desktop screen" },
+    shotPhone: { vi: "màn hình điện thoại", en: "phone screen" },
+    workTitle: { vi: "Kinh nghiệm làm việc", en: "Work experience" },
+    workHint: {
+      vi: "Mỗi nơi ở đây đều có một biển hiệu đỏ trên phố.",
+      en: "Each of these has a red shop sign on the street.",
     },
     aboutTitle: { vi: "Giới thiệu", en: "About" },
-    workTitle: { vi: "Kinh nghiệm", en: "Experience" },
+    educationTitle: { vi: "Học vấn", en: "Education" },
     contactTitle: { vi: "Liên hệ", en: "Contact" },
-    sample: {
-      vi: "Ngoài tên và nghề nghiệp, mọi thông tin trên trang này đang là nội dung mẫu.",
-      en: "Apart from the name and job title, everything on this page is sample content.",
-    },
     streetAlt: {
-      vi: "Tranh minh họa dãy phố nhà ống, mỗi biển hiệu đỏ là một dự án",
-      en: "Illustration of a street of Vietnamese tube houses, each red shop sign a project",
+      vi: "Tranh minh họa dãy phố nhà ống, mỗi biển hiệu đỏ là một sản phẩm hoặc nơi làm việc",
+      en: "Illustration of a street of Vietnamese tube houses, each red shop sign a product or workplace",
     },
   },
 };
