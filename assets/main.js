@@ -25,6 +25,7 @@
       <article class="band product" id="${esc(p.id)}" style="--c:${esc(p.color)}">
         <div>
           <h3>${esc(t(p.title))}</h3>
+          ${p.role ? `<p class="role">${esc(t(p.role))}</p>` : ""}
           <p>${esc(t(p.text))}</p>
           <ul>${t(p.points).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
           <p class="tech">${p.tech.map(esc).join(", ")}</p>

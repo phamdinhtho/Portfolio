@@ -81,6 +81,7 @@ h1 { font-size: clamp(54px, 7.2vw, 118px); line-height: .98; }
 .product .button { color: light-dark(#fff, #0b2b33); }
 .product .button.quiet { color: var(--ink); }
 .product .button:hover { color: #fff; }
+.product .role { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; }
 .shots { position: relative; padding-bottom: 6%; }
 .shots img { height: auto; border-radius: 10px; box-shadow: 10px 10px 0 rgb(0 0 0 / .18); }
 .shots .web { width: 88%; }

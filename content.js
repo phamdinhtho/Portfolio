@@ -19,6 +19,10 @@ const CONTENT = {
       web: { vi: "assets/so-cham-cong-web-vi.webp", en: "assets/so-cham-cong-web-en.webp" },
       phone: { vi: "assets/so-cham-cong-phone-vi.webp", en: "assets/so-cham-cong-phone-en.webp" },
       title: "Sổ Chấm Công",
+      role: {
+        vi: "Mình tự làm toàn bộ, từ API, bản web đến ứng dụng Android.",
+        en: "Built entirely by me, from the API to the web and Android apps.",
+      },
       text: {
         vi: "Ứng dụng chấm công cho cá nhân và cho cả đội. Người dùng tự khai loại công, hệ số và đơn giá; ứng dụng tính tổng công, thu nhập và thực nhận theo đúng kỳ lương.",
         en: "A timekeeping app for individuals and whole teams. Users set their own work types, multipliers and rates; the app works out total workdays, income and take-home pay for each pay period.",
